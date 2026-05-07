@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AnimeVerse</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#050505;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* ANIMATED BACKGROUND */
+
+body::before{
+    content:'';
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:
+    radial-gradient(circle at top left,rgba(255,0,110,0.18),transparent 25%),
+    radial-gradient(circle at bottom right,rgba(58,134,255,0.18),transparent 25%);
+    z-index:-1;
+    animation:bgmove 8s infinite alternate;
+}
+
+@keyframes bgmove{
+
+0%{
+    transform:scale(1);
+}
+
+100%{
+    transform:scale(1.1);
+}
+
+}
+
+/* NAVBAR */
+
+nav{
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    top:0;
+    z-index:1000;
+    backdrop-filter:blur(15px);
+    background:rgba(0,0,0,0.4);
+}
+
+.logo{
+    font-size:40px;
+    font-family:'Bangers',cursive;
+    letter-spacing:4px;
+    background:linear-gradient(to right,#ff006e,#8338ec,#3a86ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    transition:0.4s;
+}
+
+nav ul li a:hover{
+    color:#ff006e;
+}
+
+/* HERO */
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.8)),
+    url('https://images6.alphacoders.com/606/606263.jpg');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero-content h1{
+    font-size:95px;
+    font-family:'Bangers',cursive;
+    letter-spacing:5px;
+    margin-bottom:20px;
+    background:linear-gradient(to right,#ff006e,#8338ec,#3a86ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:glow 3s infinite alternate;
+}
+
+@keyframes glow{
+
+0%{
+    text-shadow:0 0 10px #ff006e;
+}
+
+100%{
+    text-shadow:
+    0 0 20px #ff006e,
+    0 0 40px #8338ec,
+    0 0 60px #3a86ff;
+}
+
+}
+
+.hero-content p{
+    max-width:800px;
+    margin:auto;
+    font-size:20px;
+    color:#ddd;
+    line-height:1.8;
+}
+
+.hero-btn{
+    margin-top:35px;
+    padding:15px 40px;
+    border:none;
+    border-radius:40px;
+    background:linear-gradient(to right,#ff006e,#8338ec);
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.4s;
+    box-shadow:0 0 25px rgba(255,0,110,0.5);
+}
+
+.hero-btn:hover{
+    transform:scale(1.1);
+}
+
+/* SECTION */
+
+section{
+    padding:90px 8%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:45px;
+    margin-bottom:50px;
+    color:#ff006e;
+}
+
+/* CARDS */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:35px;
+}
+
+.card{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:25px;
+    overflow:hidden;
+    backdrop-filter:blur(10px);
+    transition:0.5s;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.card:hover{
+    transform:translateY(-12px) scale(1.03);
+    box-shadow:0 0 35px rgba(255,0,110,0.4);
+}
+
+.card img{
+    width:100%;
+    height:380px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:25px;
+}
+
+.card-content h2{
+    margin-bottom:15px;
+    color:#3a86ff;
+}
+
+.card-content p{
+    color:#ddd;
+    line-height:1.8;
+    font-size:15px;
+}
+
+/* CHARACTER SECTION */
+
+.characters{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.character-card{
+    background:rgba(255,255,255,0.05);
+    border-radius:20px;
+    overflow:hidden;
+    text-align:center;
+    transition:0.4s;
+    border:1px solid rgba(255,255,255,0.1);
+}
+
+.character-card:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 30px rgba(58,134,255,0.4);
+}
+
+.character-card img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+}
+
+.character-card h3{
+    margin-top:15px;
+    color:#ff006e;
+}
+
+.character-card p{
+    padding:15px;
+    color:#ddd;
+    font-size:14px;
+}
+
+/* MUSIC BUTTON */
+
+.music-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    padding:15px 25px;
+    border:none;
+    border-radius:40px;
+    background:linear-gradient(to right,#ff006e,#8338ec);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    z-index:1000;
+    box-shadow:0 0 20px rgba(255,0,110,0.5);
+}
+
+.music-btn:hover{
+    transform:scale(1.1);
+}
+
+/* FOOTER */
+
+footer{
+    padding:35px;
+    text-align:center;
+    background:black;
+    color:#aaa;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.hero-content h1{
+    font-size:55px;
+}
+
+.hero-content p{
+    font-size:16px;
+}
+
+nav{
+    flex-direction:column;
+    gap:15px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+
+<audio autoplay loop id="bg-music">
+
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8e2d8d5.mp3?filename=beautiful-relaxing-music-14437.mp3" type="audio/mp3">
+
+</audio>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">AnimeVerse</div>
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">Anime</a></li>
+<li><a href="#">Characters</a></li>
+<li><a href="#">Stories</a></li>
+<li><a href="#">Fan Zone</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<div class="hero">
+
+<div class="hero-content">
+
+<h1>WELCOME TO ANIMEVERSE</h1>
+
+<p>
+Enter the world of legendary anime heroes, emotional stories,
+epic battles and unforgettable adventures.
+Made specially for true anime lovers.
+</p>
+
+<button class="hero-btn">Explore Now</button>
+
+</div>
+
+</div>
+
+<!-- ANIME STORIES -->
+
+<section>
+
+<h1 class="section-title">🔥 Popular Anime</h1>
+
+<div class="cards">
+
+<div class="card">
+
+<img src="https://images6.alphacoders.com/606/606263.jpg">
+
+<div class="card-content">
+
+<h2>Naruto</h2>
+
+<p>
+Naruto Uzumaki dreams of becoming Hokage despite being hated by his village.
+With determination and friendship,
+he grows into one of the strongest ninjas ever.
+Naruto is filled with emotional moments,
+legendary fights and powerful life lessons.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://wallpapercave.com/wp/wp5128415.jpg">
+
+<div class="card-content">
+
+<h2>Attack On Titan</h2>
+
+<p>
+Eren Yeager fights terrifying Titans after losing his family.
+The anime reveals shocking secrets,
+massive wars and emotional sacrifices.
+One of the darkest and greatest anime stories ever created.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://wallpapercave.com/wp/wp3749368.jpg">
+
+<div class="card-content">
+
+<h2>One Piece</h2>
+
+<p>
+Monkey D. Luffy sails across dangerous seas to become Pirate King.
+Filled with adventure, comedy and emotional backstories,
+One Piece creates one of anime's greatest worlds.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CHARACTERS -->
+
+<section>
+
+<h1 class="section-title">⚡ Legendary Characters</h1>
+
+<div class="characters">
+
+<div class="character-card">
+
+<img src="https://wallpapercave.com/wp/wp8847907.jpg">
+
+<h3>Naruto Uzumaki</h3>
+
+<p>
+Hidden Leaf Ninja <br>
+Dream: Hokage <br>
+Power: Nine Tails Chakra
+</p>
+
+</div>
+
+<div class="character-card">
+
+<img src="https://wallpapercave.com/wp/wp5128436.jpg">
+
+<h3>Eren Yeager</h3>
+
+<p>
+Attack Titan Holder <br>
+Dream: Freedom <br>
+Power: Titan Transformation
+</p>
+
+</div>
+
+<div class="character-card">
+
+<img src="https://wallpapercave.com/wp/wp11322827.jpg">
+
+<h3>Luffy</h3>
+
+<p>
+Future Pirate King <br>
+Power: Gum Gum Fruit <br>
+Leader of Straw Hat Pirates
+</p>
+
+</div>
+
+<div class="character-card">
+
+<img src="https://wallpapercave.com/wp/wp6689245.jpg">
+
+<h3>Gojo Satoru</h3>
+
+<p>
+Strongest Sorcerer <br>
+Anime: Jujutsu Kaisen <br>
+Power: Infinity
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- MUSIC BUTTON -->
+
+<button class="music-btn" onclick="toggleMusic()">
+🎵 Music
+</button>
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>
+© 2026 AnimeVerse • Designed For Anime Lovers ❤️
+</p>
+
+</footer>
+
+<script>
+
+const music = document.getElementById("bg-music");
+
+function toggleMusic(){
+
+if(music.paused){
+    music.play();
+}
+else{
+    music.pause();
+}
+
+}
+
+</script>
+
+</body>
+</html><audio autoplay loop id="bg-music">
+
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8e2d8d5.mp3?filename=beautiful-relaxing-music-14437.mp3" type="audio/mp3">
+
+</audio>
+</body>
